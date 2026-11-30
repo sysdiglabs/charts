@@ -345,11 +345,11 @@ tests:
                   path: access-key
     template: templates/host/daemonset.yaml
 
-  - it: DaemonSet readiness port defaults to 8080 and follows monitoring_port
+  - it: DaemonSet readiness port defaults to 8081
     asserts:
       - equal:
           path: spec.template.spec.containers[0].readinessProbe.httpGet.port
-          value: 8080
+          value: 8081
     template: templates/host/daemonset.yaml
 
   - it: DaemonSet readiness port follows additional_settings.monitoring_port
@@ -418,6 +418,18 @@ tests:
             name: local-forwarder-config
       - isNullOrEmpty:
           path: spec.template.spec.containers[0].ports
+    template: templates/host/daemonset.yaml
+
+  - it: readiness probe keeps the agent port for agent-slim
+    set:
+      host:
+        driver: kmod
+        image:
+          shield_name: agent-slim
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe.httpGet.port
+          value: 24483
     template: templates/host/daemonset.yaml
 
   - it: ClusterRole grants nodes/log for live logs
