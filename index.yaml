@@ -19134,6 +19134,32 @@ entries:
   kspm-collector:
   - apiVersion: v2
     appVersion: 1.39.24
+    created: "2026-11-30T10:02:26.558439426Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: ~1.6.0
+    deprecated: true
+    description: Sysdig KSPM collector
+    digest: b73e98d7d80c6ca5ee4294b1a49f236574e41fd5a72d9cdb4c354bcb8451ec9e
+    home: https://www.sysdig.com/
+    icon: https://avatars.githubusercontent.com/u/5068817?s=200&v=4
+    keywords:
+    - monitoring
+    - security
+    - alerting
+    - metric
+    - troubleshooting
+    - run-time
+    name: kspm-collector
+    sources:
+    - https://app.sysdigcloud.com/#/settings/user
+    - https://github.com/draios/sysdig
+    urls:
+    - https://github.com/sysdiglabs/charts/releases/download/kspm-collector-0.20.7/kspm-collector-0.20.7.tgz
+    version: 0.20.7
+  - apiVersion: v2
+    appVersion: 1.39.24
     created: "2026-11-20T14:10:21.169027771Z"
     dependencies:
     - name: common
@@ -93209,4 +93235,4 @@ entries:
     urls:
     - https://github.com/sysdiglabs/charts/releases/download/sysdig-stackdriver-bridge-1.0.0/sysdig-stackdriver-bridge-1.0.0.tgz
     version: 1.0.0
-generated: "2026-11-27T17:36:38.087615379Z"
+generated: "2026-11-30T10:02:26.73823176Z"
