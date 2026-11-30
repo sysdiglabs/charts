@@ -3,6 +3,7 @@ templates:
   - templates/cronjob.yaml
   - templates/job.yaml
   - templates/configmap.yaml
+  - templates/secret.yaml
 set:
   config.secureAPIToken: token
   config.registryType: gitlab
@@ -73,3 +74,52 @@ tests:
               secretKeyRef:
                 name: RELEASE-NAME-registry-scanner
                 key: registryPassword
+  - it: defaults the secret registryUser to the registry-scanner placeholder for gitlab
+    template: templates/secret.yaml
+    asserts:
+      - equal:
+          path: data.registryUser
+          value: cmVnaXN0cnktc2Nhbm5lcg==
+  - it: keeps a configured registryUser for gitlab
+    template: templates/secret.yaml
+    set:
+      config.registryUser: some-user
+    asserts:
+      - equal:
+          path: data.registryUser
+          value: c29tZS11c2Vy
+  - it: still requires registryUser for dockerv2
+    template: templates/secret.yaml
+    set:
+      config.registryType: dockerv2
+    asserts:
+      - failedTemplate:
+          errorMessage: A valid .Values.config.registryUser is required
+  - it: reads registryUser as optional from an existing secret for gitlab
+    template: templates/cronjob.yaml
+    set:
+      existingSecretName: my-secret
+    asserts:
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: REGISTRYSCANNER_REGISTRY_USER
+            valueFrom:
+              secretKeyRef:
+                name: my-secret
+                key: registryUser
+                optional: true
+  - it: reads registryUser as required from an existing secret for dockerv2
+    template: templates/cronjob.yaml
+    set:
+      config.registryType: dockerv2
+      existingSecretName: my-secret
+    asserts:
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: REGISTRYSCANNER_REGISTRY_USER
+            valueFrom:
+              secretKeyRef:
+                name: my-secret
+                key: registryUser

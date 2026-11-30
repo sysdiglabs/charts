@@ -24,7 +24,7 @@ config:
   registryURL: ""
   # The API URL of the registry to scan. Required for Artifactory and GitLab (the GitLab instance URL).
   registryApiUrl: ""
-  # The username for registry authentication.
+  # The username for registry authentication. Optional for GitLab: if empty, the placeholder `registry-scanner` is used.
   registryUser: ""
   # The password for registry authentication. For GitLab, an access token (group, project, service-account or personal) with read_api and read_registry; deploy tokens cannot discover repositories.
   registryPassword: ""
@@ -209,7 +209,7 @@ nameOverride: ""
 # The chart fullname override
 fullnameOverride: ""
 
-# Specify the name of a Kubernetes secret containing 'secureAPIToken', 'registryUser', and 'registryPassword' entries.
+# Specify the name of a Kubernetes secret containing 'secureAPIToken', 'registryUser', and 'registryPassword' entries. For `gitlab`, 'registryUser' is optional.
 # If you are using `ecr` as `registryType`, ensure that you add an 'aws_region' entry, plus 'aws_access_key_id' and 'aws_secret_access_key' unless you use an IAM role for the service account.
 existingSecretName: ""
 

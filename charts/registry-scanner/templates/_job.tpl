@@ -124,6 +124,9 @@
                 name: {{ .Values.existingSecretName }}
                 {{- end }}
                 key: registryUser
+                {{- if eq .Values.config.registryType "gitlab" }}
+                optional: true
+                {{- end }}
           {{- if ne .Values.config.registryType "ocp" }}
           - name: REGISTRYSCANNER_REGISTRY_PASSWORD
             valueFrom:
