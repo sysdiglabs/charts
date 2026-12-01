@@ -174,7 +174,7 @@ spec:
             httpGet:
               host: 127.0.0.1
               path: /healthz
-              port: {{ if (include "host.is_host_shield" .) }}{{ dig "monitoring_port" 8081 .Values.host.additional_settings }}{{ else }}24483{{ end }}
+              port: {{ if (include "host.is_host_shield" .) }}{{ include "host.host_shield.monitoring_port" . }}{{ else }}24483{{ end }}
             initialDelaySeconds: 90
             periodSeconds: 10
             failureThreshold: 9

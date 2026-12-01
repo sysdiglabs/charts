@@ -68,6 +68,16 @@
 {{- end }}
 
 {{- /* host-shield image Linux host-shield.yaml. No credentials. */ -}}
+{{- /*
+Monitoring/health port of the Linux host-shield. The chart default (8081) differs from the
+hostconfig default (8080) to avoid clashes with other hostNetwork processes (e.g.
+aws-node-termination-handler on control-plane nodes), matching the Windows host shield.
+Used for both the generated config and the readiness probe so they cannot drift apart.
+*/ -}}
+{{- define "host.host_shield.monitoring_port" -}}
+{{- dig "monitoring_port" 8081 (default (dict) .Values.host.additional_settings) -}}
+{{- end }}
+
 {{- define "host.host_shield.linux_config" }}
 {{- $config := dict }}
 {{- $endpoint := include "host.shield_config.sysdig_endpoint" . | fromYaml }}
@@ -82,6 +92,7 @@
 {{- if (include "host.need_host_root" .) }}{{- $_ := set $system "root_path" "/host" }}{{- end }}
 {{- $_ := set $config "system" $system }}
 {{- $_ := set $config "features" (include "host.host_shield.linux_features" . | fromYaml) }}
+{{- $_ := set $config "monitoring_port" (include "host.host_shield.monitoring_port" . | int) }}
 {{- $config = mergeOverwrite $config (deepCopy (default (dict) .Values.host.additional_settings)) }}
 {{- $config | toYaml }}
 {{- end }}

@@ -260,7 +260,7 @@ tests:
           pattern: 'respond:\n\s+response_actions:\n\s+kill_process:\n\s+trigger: all'
       - notMatchRegex:
           path: data['host-shield.yaml']
-          pattern: responding|monitoring
+          pattern: 'responding|(^|\n)\s*monitoring:'
     template: templates/host/configmap.yaml
 
   - it: drops keys without hostconfig equivalent
@@ -351,6 +351,13 @@ tests:
           path: spec.template.spec.containers[0].readinessProbe.httpGet.port
           value: 8081
     template: templates/host/daemonset.yaml
+
+  - it: host-shield.yaml sets monitoring_port to 8081 by default
+    asserts:
+      - matchRegex:
+          path: data['host-shield.yaml']
+          pattern: '(^|\n)monitoring_port: 8081(\n|$)'
+    template: templates/host/configmap.yaml
 
   - it: DaemonSet readiness port follows additional_settings.monitoring_port
     set:
