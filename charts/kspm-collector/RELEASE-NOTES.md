@@ -1,5 +1,5 @@
 # What's Changed
 
-### Chores
-- **kspm-collector** [14aed6aa](https://github.com/sysdiglabs/charts/commit/14aed6aa6b4f8841708f0c3e146c150d00be9d7f): bump kspm-collector to 1.39.23 ([#2813](https://github.com/sysdiglabs/charts/issues/2813))
-#### Full diff: https://github.com/sysdiglabs/charts/compare/kspm-collector-0.20.3...kspm-collector-0.20.4
+### New Features
+- **kspm-collector** [a87fadf3](https://github.com/sysdiglabs/charts/commit/a87fadf316e4a752137b07c0739635ea60f047f7): grant the leader-election lease regardless of transportLayer ([#2824](https://github.com/sysdiglabs/charts/issues/2824))
+#### Full diff: https://github.com/sysdiglabs/charts/compare/kspm-collector-0.20.6...kspm-collector-0.20.7
