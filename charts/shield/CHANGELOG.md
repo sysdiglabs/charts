@@ -10,6 +10,9 @@ Manual edits are supported only below '## Change Log' and should be used
 exclusively to fix incorrect entries and not to add new ones.
 
 ## Change Log
+# v1.59.0
+### New Features
+* **agent,shield** [39fa9bca](https://github.com/sysdiglabs/charts/commit/39fa9bcaeacf9d07ede88fa30f6d8b01bb4c7edb): release agent 14.9.0 ([#2798](https://github.com/sysdiglabs/charts/issues/2798))
 # v1.58.1
 ### New Features
 * **shield** [b5207f65](https://github.com/sysdiglabs/charts/commit/b5207f659edd5c741dfb576f25198ad5fe2ff610): always grant the posture lease when posture is enabled ([#2787](https://github.com/sysdiglabs/charts/issues/2787))
