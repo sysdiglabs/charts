@@ -22,13 +22,13 @@ config:
   logging: "info"
   # The URL of the registry to scan.
   registryURL: ""
-  # The API URL of the registry to scan. This is required if your registry type is Artifactory.
+  # The API URL of the registry to scan. This is required if your registry type is Artifactory. For OCIR it must be empty or equal to `registryURL`.
   registryApiUrl: ""
   # The username for registry authentication.
   registryUser: ""
   # The password for registry authentication.
   registryPassword: ""
-  # **required**<br/>The registry Type. Supported types: artifactory, ecr, icr, acr, quay, harbor, gar, gcr, nexus, ocp and dockerv2.
+  # **required**<br/>The registry Type. Supported types: artifactory, ecr, icr, acr, quay, harbor, gar, gcr, nexus, ocp, ocir and dockerv2.
   registryType: ""
   # The account ID. Applicable only for ICR registry type.
   registryAccountId: ""
