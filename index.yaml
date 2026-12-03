@@ -36956,6 +36956,20 @@ entries:
     version: 0.1.0
   registry-scanner:
   - apiVersion: v2
+    appVersion: 0.15.0
+    created: "2026-12-03T18:00:47.082796124Z"
+    description: Sysdig Registry Scanner
+    digest: c110b925e761b29058e491e69b346bf73eeb1784ac7dc5c54f0e69acd72adabb
+    home: https://www.sysdig.com/
+    icon: https://avatars.githubusercontent.com/u/5068817?s=200&v=4
+    maintainers:
+    - name: sysdiglabs
+    name: registry-scanner
+    type: application
+    urls:
+    - https://github.com/sysdiglabs/charts/releases/download/registry-scanner-1.13.0/registry-scanner-1.13.0.tgz
+    version: 1.13.0
+  - apiVersion: v2
     appVersion: 0.14.0
     created: "2026-11-18T10:13:35.642149608Z"
     description: Sysdig Registry Scanner
@@ -93385,4 +93399,4 @@ entries:
     urls:
     - https://github.com/sysdiglabs/charts/releases/download/sysdig-stackdriver-bridge-1.0.0/sysdig-stackdriver-bridge-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-02T19:34:15.707430209Z"
+generated: "2026-12-03T18:00:47.537863265Z"
