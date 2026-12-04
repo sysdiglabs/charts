@@ -450,3 +450,18 @@ tests:
           path: rules[?(@.resources[0]=='nodes/log')].resources[0]
           pattern: nodes/log
     template: templates/host/clusterrole.yaml
+
+  - it: host-shield-fips renders the Linux host-shield.yaml
+    set:
+      host:
+        image:
+          shield_name: host-shield-fips
+    asserts:
+      - exists:
+          path: data['host-shield.yaml']
+      - notExists:
+          path: data['dragent.yaml']
+      - matchRegex:
+          path: data['host-shield.yaml']
+          pattern: "sysdig_endpoint:"
+    template: templates/host/configmap.yaml

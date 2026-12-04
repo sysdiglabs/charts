@@ -74,7 +74,7 @@
               "image": {
                 "properties": {
                   "shield_name": {
-                    "const": "host-shield"
+                    "enum": ["host-shield", "host-shield-fips"]
                   }
                 },
                 "required": [
@@ -492,7 +492,7 @@
           "properties": {
             "shield_name": {
               "type": "string",
-              "description": "Host shield image name (agent-slim or host-shield)"
+              "description": "Host shield image name (agent-slim, host-shield or host-shield-fips)"
             }
           }
         },
@@ -533,7 +533,7 @@
               "image": {
                 "properties": {
                   "shield_name": {
-                    "const": "host-shield"
+                    "enum": ["host-shield", "host-shield-fips"]
                   }
                 },
                 "required": [

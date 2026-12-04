@@ -168,7 +168,7 @@ true
 {{- end }}
 
 {{- define "host.is_host_shield" -}}
-{{- if eq .Values.host.image.shield_name "host-shield" -}}
+{{- if has .Values.host.image.shield_name (list "host-shield" "host-shield-fips") -}}
 true
 {{- end -}}
 {{- end -}}

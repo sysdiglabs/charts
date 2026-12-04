@@ -60,3 +60,14 @@ tests:
     asserts:
       - failedTemplate:
           errorPattern: "values don't meet the specifications"
+
+  - it: host-shield-fips with kmod driver fails
+    set:
+      host:
+        driver: kmod
+        image:
+          shield_name: host-shield-fips
+          tag: 0.20.0
+    asserts:
+      - failedTemplate:
+          errorPattern: "values don't meet the specifications"
