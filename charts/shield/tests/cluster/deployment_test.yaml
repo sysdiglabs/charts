@@ -49,6 +49,20 @@ tests:
             sysdig/component-version: 1.4.0
     template: templates/cluster/deployment.yaml
 
+  - it: Numeric-only tag renders the version label as a string
+    set:
+      cluster:
+        image:
+          tag: "64726774"
+    asserts:
+      - equal:
+          path: metadata.labels["sysdig/component-version"]
+          value: "64726774"
+      - equal:
+          path: spec.template.metadata.labels["sysdig/component-version"]
+          value: "64726774"
+    template: templates/cluster/deployment.yaml
+
   - it: Specify digest only
     set:
       cluster:

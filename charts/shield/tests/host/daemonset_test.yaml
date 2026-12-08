@@ -286,6 +286,19 @@ tests:
           content:
             sysdig/component-version: 14.1.0
 
+  - it: Numeric-only tag renders the version label as a string
+    set:
+      host:
+        image:
+          tag: "12345678"
+    asserts:
+      - equal:
+          path: metadata.labels["sysdig/component-version"]
+          value: "12345678"
+      - equal:
+          path: spec.template.metadata.labels["sysdig/component-version"]
+          value: "12345678"
+
   - it: Specify digest only
     set:
       host:
