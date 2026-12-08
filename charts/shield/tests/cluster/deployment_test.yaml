@@ -63,6 +63,16 @@ tests:
           value: "64726774"
     template: templates/cluster/deployment.yaml
 
+  - it: Numeric (non-string) tag is rejected by the schema
+    set:
+      cluster:
+        image:
+          tag: 64726774
+    asserts:
+      - failedTemplate:
+          errorPattern: "/cluster/image/tag.*want null or string"
+    template: templates/cluster/deployment.yaml
+
   - it: Specify digest only
     set:
       cluster:
