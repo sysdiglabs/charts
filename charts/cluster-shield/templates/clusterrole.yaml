@@ -92,18 +92,61 @@ rules:
     - secrets
   verbs: ["get", "list", "watch"]
 {{- end }}
-{{- if eq "true" (include "cluster-shield.postureOCPRoutesEnabled" .) }}
+{{- if eq "true" (include "cluster-shield.posture_ocp_enabled" .) }}
 - apiGroups:
     - route.openshift.io
   resources:
     - routes
   verbs: ["get", "list", "watch"]
-{{- end }}
-{{- if eq "true" (include "cluster-shield.postureOCPDeploymentConfigEnabled" .) }}
 - apiGroups:
     - apps.openshift.io
   resources:
     - deploymentconfigs
+  verbs: ["get", "list", "watch"]
+- apiGroups:
+    - security.openshift.io
+  resources:
+    - securitycontextconstraints
+  verbs: ["get", "list", "watch"]
+- apiGroups:
+    - machineconfiguration.openshift.io
+  resources:
+    - machineconfigs
+  verbs: ["get", "list", "watch"]
+- apiGroups:
+    - machineconfiguration.openshift.io
+  resources:
+    - machineconfigpools
+  verbs: ["get", "list", "watch"]
+- apiGroups:
+    - machine.openshift.io
+  resources:
+    - machinesets
+  verbs: ["get", "list", "watch"]
+- apiGroups:
+    - build.openshift.io
+  resources:
+    - buildconfigs
+  verbs: ["get", "list", "watch"]
+- apiGroups:
+    - image.openshift.io
+  resources:
+    - imagestreams
+  verbs: ["get", "list", "watch"]
+- apiGroups:
+    - template.openshift.io
+  resources:
+    - templates
+  verbs: ["get", "list", "watch"]
+- apiGroups:
+    - config.openshift.io
+  resources:
+    - clusteroperators
+  verbs: ["get", "list", "watch"]
+- apiGroups:
+    - quota.openshift.io
+  resources:
+    - clusterresourcequotas
   verbs: ["get", "list", "watch"]
 {{- end }}
 {{- if .Values.cluster_shield.features.kubernetes_metadata.enabled }}
