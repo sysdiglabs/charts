@@ -10,6 +10,9 @@ Manual edits are supported only below '## Change Log' and should be used
 exclusively to fix incorrect entries and not to add new ones.
 
 ## Change Log
+# v1.125.0
+### Chores
+* **cluster-shield** [c1342770](https://github.com/sysdiglabs/charts/commit/c1342770bc6f4486334677b5dbd5489191fff0b8): Automatic bump to version 1.27.0 ([#2851](https://github.com/sysdiglabs/charts/issues/2851))
 # v1.124.0
 ### New Features
 * **agent,shield** [39fa9bca](https://github.com/sysdiglabs/charts/commit/39fa9bcaeacf9d07ede88fa30f6d8b01bb4c7edb): release agent 14.9.0 ([#2798](https://github.com/sysdiglabs/charts/issues/2798))
