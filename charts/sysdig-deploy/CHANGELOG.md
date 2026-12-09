@@ -10,6 +10,9 @@ Manual edits are supported only below '## Change Log' and should be used
 exclusively to fix incorrect entries and not to add new ones.
 
 ## Change Log
+# v1.126.0
+### Chores
+* **cluster-shield** [04f4bd2d](https://github.com/sysdiglabs/charts/commit/04f4bd2d3df1f73fbf99893a39d6150344f4d5be): Automatic bump to version 1.28.0 ([#2852](https://github.com/sysdiglabs/charts/issues/2852))
 # v1.125.0
 ### Chores
 * **cluster-shield** [c1342770](https://github.com/sysdiglabs/charts/commit/c1342770bc6f4486334677b5dbd5489191fff0b8): Automatic bump to version 1.27.0 ([#2851](https://github.com/sysdiglabs/charts/issues/2851))
