@@ -413,17 +413,25 @@ Check if Kspm Collector needs to acquire leases from k8s
 {{- end -}}
 
 {{/*
-Check if posture is enabled and OCP Route collection is enabled
+Emits "true" when the cluster is OpenShift, or when the user has declared
+the OpenShift API group in .Values.extra_capabilities_api_versions (useful
+for off-cluster rendering, e.g. ArgoCD server-side apply).
+
+Probes security.openshift.io/v1, the same marker already used by
+templates/openshift_securitycontextconstraint.yaml. Emits empty string
+otherwise, so callers should compare with `eq (include "cluster-shield.is_openshift" .) "true"`.
 */}}
-{{- define "cluster-shield.postureOCPRoutesEnabled" -}}
-    {{- and (eq (include "cluster-shield.postureEnabled" .) "true") (.Values.cluster_shield | dig "kspm_collector" "ocp_route_enabled" false) -}}
+{{- define "cluster-shield.is_openshift" -}}
+{{- if or (.Capabilities.APIVersions.Has "security.openshift.io/v1") (has "security.openshift.io/v1" .Values.extra_capabilities_api_versions) -}}
+true
+{{- end -}}
 {{- end -}}
 
 {{/*
-Check if posture is enabled and OCP DeploymentConfig collection is enabled
+Check if posture is enabled and the cluster is OpenShift.
 */}}
-{{- define "cluster-shield.postureOCPDeploymentConfigEnabled" -}}
-    {{- and (eq (include "cluster-shield.postureEnabled" .) "true") (.Values.cluster_shield | dig "kspm_collector" "ocp_deploymentconfig_enabled" false) -}}
+{{- define "cluster-shield.posture_ocp_enabled" -}}
+    {{- and (eq (include "cluster-shield.postureEnabled" .) "true") (eq (include "cluster-shield.is_openshift" .) "true") -}}
 {{- end -}}
 
 {{/*

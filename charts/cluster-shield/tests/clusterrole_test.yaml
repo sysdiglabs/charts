@@ -1582,7 +1582,278 @@ tests:
               - watch
               - patch # needed to remove finalizers, which could prevent deletion
 
-  - it: Test posture enabled, default OCP config
+  - it: Test posture enabled and cluster is OpenShift, all OCP resources render
+    capabilities:
+      apiVersions:
+        - security.openshift.io/v1
+    set:
+      cluster_shield:
+        features:
+          posture:
+            enabled: true
+    asserts:
+      - isKind:
+          of: ClusterRole
+      - isAPIVersion:
+          of: rbac.authorization.k8s.io/v1
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - route.openshift.io
+            resources:
+              - routes
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - apps.openshift.io
+            resources:
+              - deploymentconfigs
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - security.openshift.io
+            resources:
+              - securitycontextconstraints
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - machineconfiguration.openshift.io
+            resources:
+              - machineconfigs
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - machineconfiguration.openshift.io
+            resources:
+              - machineconfigpools
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - machine.openshift.io
+            resources:
+              - machinesets
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - build.openshift.io
+            resources:
+              - buildconfigs
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - image.openshift.io
+            resources:
+              - imagestreams
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - template.openshift.io
+            resources:
+              - templates
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - config.openshift.io
+            resources:
+              - clusteroperators
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - quota.openshift.io
+            resources:
+              - clusterresourcequotas
+            verbs:
+              - get
+              - list
+              - watch
+
+  - it: Test posture enabled, no live OpenShift capability, but extra_capabilities_api_versions declares it, all OCP resources render
+    set:
+      cluster_shield:
+        features:
+          posture:
+            enabled: true
+      extra_capabilities_api_versions:
+        - security.openshift.io/v1
+    asserts:
+      - isKind:
+          of: ClusterRole
+      - isAPIVersion:
+          of: rbac.authorization.k8s.io/v1
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - route.openshift.io
+            resources:
+              - routes
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - apps.openshift.io
+            resources:
+              - deploymentconfigs
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - security.openshift.io
+            resources:
+              - securitycontextconstraints
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - machineconfiguration.openshift.io
+            resources:
+              - machineconfigs
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - machineconfiguration.openshift.io
+            resources:
+              - machineconfigpools
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - machine.openshift.io
+            resources:
+              - machinesets
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - build.openshift.io
+            resources:
+              - buildconfigs
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - image.openshift.io
+            resources:
+              - imagestreams
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - template.openshift.io
+            resources:
+              - templates
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - config.openshift.io
+            resources:
+              - clusteroperators
+            verbs:
+              - get
+              - list
+              - watch
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - quota.openshift.io
+            resources:
+              - clusterresourcequotas
+            verbs:
+              - get
+              - list
+              - watch
+
+  - it: Test posture enabled but cluster is not OpenShift, no OCP resources render
     set:
       cluster_shield:
         features:
@@ -1607,13 +1878,257 @@ tests:
               - apps.openshift.io
             resources:
               - deploymentconfigs
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - security.openshift.io
+            resources:
+              - securitycontextconstraints
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - machineconfiguration.openshift.io
+            resources:
+              - machineconfigs
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - machineconfiguration.openshift.io
+            resources:
+              - machineconfigpools
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - machine.openshift.io
+            resources:
+              - machinesets
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - build.openshift.io
+            resources:
+              - buildconfigs
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - image.openshift.io
+            resources:
+              - imagestreams
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - template.openshift.io
+            resources:
+              - templates
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - config.openshift.io
+            resources:
+              - clusteroperators
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - quota.openshift.io
+            resources:
+              - clusterresourcequotas
 
-  - it: Test posture disabled, ignore OCP flags
+  - it: Test posture disabled and cluster is OpenShift, no OCP resources render
+    capabilities:
+      apiVersions:
+        - security.openshift.io/v1
     set:
       cluster_shield:
         features:
           posture:
             enabled: false
+    asserts:
+      - isKind:
+          of: ClusterRole
+      - isAPIVersion:
+          of: rbac.authorization.k8s.io/v1
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - route.openshift.io
+            resources:
+              - routes
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - apps.openshift.io
+            resources:
+              - deploymentconfigs
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - security.openshift.io
+            resources:
+              - securitycontextconstraints
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - machineconfiguration.openshift.io
+            resources:
+              - machineconfigs
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - machineconfiguration.openshift.io
+            resources:
+              - machineconfigpools
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - machine.openshift.io
+            resources:
+              - machinesets
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - build.openshift.io
+            resources:
+              - buildconfigs
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - image.openshift.io
+            resources:
+              - imagestreams
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - template.openshift.io
+            resources:
+              - templates
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - config.openshift.io
+            resources:
+              - clusteroperators
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - quota.openshift.io
+            resources:
+              - clusterresourcequotas
+
+  - it: Test posture disabled and cluster is not OpenShift, no OCP resources render
+    set:
+      cluster_shield:
+        features:
+          posture:
+            enabled: false
+    asserts:
+      - isKind:
+          of: ClusterRole
+      - isAPIVersion:
+          of: rbac.authorization.k8s.io/v1
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - route.openshift.io
+            resources:
+              - routes
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - apps.openshift.io
+            resources:
+              - deploymentconfigs
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - security.openshift.io
+            resources:
+              - securitycontextconstraints
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - machineconfiguration.openshift.io
+            resources:
+              - machineconfigs
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - machineconfiguration.openshift.io
+            resources:
+              - machineconfigpools
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - machine.openshift.io
+            resources:
+              - machinesets
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - build.openshift.io
+            resources:
+              - buildconfigs
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - image.openshift.io
+            resources:
+              - imagestreams
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - template.openshift.io
+            resources:
+              - templates
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - config.openshift.io
+            resources:
+              - clusteroperators
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - quota.openshift.io
+            resources:
+              - clusterresourcequotas
+
+  - it: Test posture enabled, cluster not OpenShift, deprecated ocp_route_enabled/ocp_deploymentconfig_enabled booleans are ignored
+    set:
+      cluster_shield:
+        features:
+          posture:
+            enabled: true
         kspm_collector:
           ocp_route_enabled: true
           ocp_deploymentconfig_enabled: true
@@ -1636,107 +2151,6 @@ tests:
               - apps.openshift.io
             resources:
               - deploymentconfigs
-
-  - it: Test posture enabled, OCP routes enabled
-    set:
-      cluster_shield:
-        features:
-          posture:
-            enabled: true
-        kspm_collector:
-          ocp_route_enabled: true
-    asserts:
-      - isKind:
-          of: ClusterRole
-      - isAPIVersion:
-          of: rbac.authorization.k8s.io/v1
-      - contains:
-          path: rules
-          content:
-            apiGroups:
-              - route.openshift.io
-            resources:
-              - routes
-            verbs:
-              - get
-              - list
-              - watch
-      - notContains:
-          path: rules
-          content:
-            apiGroups:
-              - apps.openshift.io
-            resources:
-              - deploymentconfigs
-
-  - it: Test posture enabled, OCP deploymentconfigs enabled
-    set:
-      cluster_shield:
-        features:
-          posture:
-            enabled: true
-        kspm_collector:
-          ocp_deploymentconfig_enabled: true
-    asserts:
-      - isKind:
-          of: ClusterRole
-      - isAPIVersion:
-          of: rbac.authorization.k8s.io/v1
-      - contains:
-          path: rules
-          content:
-            apiGroups:
-              - apps.openshift.io
-            resources:
-              - deploymentconfigs
-            verbs:
-              - get
-              - list
-              - watch
-      - notContains:
-          path: rules
-          content:
-            apiGroups:
-              - route.openshift.io
-            resources:
-              - routes
-
-  - it: Test posture enabled, OCP routes and deploymentconfigs both enabled
-    set:
-      cluster_shield:
-        features:
-          posture:
-            enabled: true
-        kspm_collector:
-          ocp_route_enabled: true
-          ocp_deploymentconfig_enabled: true
-    asserts:
-      - isKind:
-          of: ClusterRole
-      - isAPIVersion:
-          of: rbac.authorization.k8s.io/v1
-      - contains:
-          path: rules
-          content:
-            apiGroups:
-              - route.openshift.io
-            resources:
-              - routes
-            verbs:
-              - get
-              - list
-              - watch
-      - contains:
-          path: rules
-          content:
-            apiGroups:
-              - apps.openshift.io
-            resources:
-              - deploymentconfigs
-            verbs:
-              - get
-              - list
-              - watch
 
   - it: Test image_signature enabled
     set:
