@@ -22666,6 +22666,32 @@ entries:
   node-analyzer:
   - apiVersion: v2
     appVersion: 12.9.2
+    created: "2026-12-10T16:30:24.184207088Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: ~1.6.0
+    deprecated: true
+    description: Sysdig Node Analyzer
+    digest: e61e01f82845e3383bcbe18d450a3c1edbeff09443ecc90e09b0a4f68cbd3043
+    home: https://www.sysdig.com/
+    icon: https://avatars.githubusercontent.com/u/5068817?s=200&v=4
+    keywords:
+    - monitoring
+    - security
+    - alerting
+    - metric
+    - troubleshooting
+    - run-time
+    name: node-analyzer
+    sources:
+    - https://app.sysdigcloud.com/#/settings/user
+    - https://github.com/draios/sysdig
+    urls:
+    - https://github.com/sysdiglabs/charts/releases/download/node-analyzer-1.49.5/node-analyzer-1.49.5.tgz
+    version: 1.49.5
+  - apiVersion: v2
+    appVersion: 12.9.2
     created: "2026-11-23T10:42:06.745183086Z"
     dependencies:
     - name: common
@@ -93543,4 +93569,4 @@ entries:
     urls:
     - https://github.com/sysdiglabs/charts/releases/download/sysdig-stackdriver-bridge-1.0.0/sysdig-stackdriver-bridge-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-09T19:32:45.472340684Z"
+generated: "2026-12-10T16:30:24.513456322Z"
