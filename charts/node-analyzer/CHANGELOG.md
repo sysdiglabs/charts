@@ -10,6 +10,9 @@ Manual edits are supported only below '## Change Log' and should be used
 exclusively to fix incorrect entries and not to add new ones.
 
 ## Change Log
+# v1.49.6
+### Chores
+* **node-analyzer** [8a3a8218](https://github.com/sysdiglabs/charts/commit/8a3a8218392295183a0623b36bbc32a9b9dc2c5c): bump sysdig/vuln-runtime-scanner to v1.8.14 ([#2855](https://github.com/sysdiglabs/charts/issues/2855))
 # v1.49.5
 ### Chores
 * **node-analyzer** [c5d779dc](https://github.com/sysdiglabs/charts/commit/c5d779dcd3e6f05c7d3e032362f822f1ff778585): bump sysdig/kspm-analyzer to 1.51.2 and sysdig/vuln-host-scanner to 0.19.3 ([#2853](https://github.com/sysdiglabs/charts/issues/2853))
