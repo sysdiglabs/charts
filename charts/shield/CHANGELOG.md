@@ -10,6 +10,9 @@ Manual edits are supported only below '## Change Log' and should be used
 exclusively to fix incorrect entries and not to add new ones.
 
 ## Change Log
+# v1.59.1
+### New Features
+* **agent,shield** [4b876dda](https://github.com/sysdiglabs/charts/commit/4b876dda86cce0069790af29fe40969be610f6bf): release agent 14.9.1 ([#2860](https://github.com/sysdiglabs/charts/issues/2860))
 # v1.59.0
 ### New Features
 * **agent,shield** [39fa9bca](https://github.com/sysdiglabs/charts/commit/39fa9bcaeacf9d07ede88fa30f6d8b01bb4c7edb): release agent 14.9.0 ([#2798](https://github.com/sysdiglabs/charts/issues/2798))
