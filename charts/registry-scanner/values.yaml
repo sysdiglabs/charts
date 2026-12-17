@@ -22,13 +22,13 @@ config:
   logging: "info"
   # The URL of the registry to scan.
   registryURL: ""
-  # The API URL of the registry to scan. Required for Artifactory and GitLab (the GitLab instance URL).
+  # The API URL of the registry to scan. Required for Artifactory and GitLab (the GitLab instance URL). For OCIR it must be empty or equal to `registryURL`.
   registryApiUrl: ""
   # The username for registry authentication. Optional for GitLab: if empty, the placeholder `registry-scanner` is used.
   registryUser: ""
   # The password for registry authentication. For GitLab, an access token (group, project, service-account or personal) with read_api and read_registry; deploy tokens cannot discover repositories.
   registryPassword: ""
-  # **required**<br/>The registry Type. Supported types: artifactory, ecr, icr, acr, quay, harbor, gar, gcr, nexus, ocp, gitlab and dockerv2.
+  # **required**<br/>The registry Type. Supported types: artifactory, ecr, icr, acr, quay, harbor, gar, gcr, nexus, ocp, gitlab, ocir and dockerv2.
   registryType: ""
   # The account ID. Applicable only for ICR registry type.
   registryAccountId: ""
