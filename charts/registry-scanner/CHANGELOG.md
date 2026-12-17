@@ -10,6 +10,9 @@ Manual edits are supported only below '## Change Log' and should be used
 exclusively to fix incorrect entries and not to add new ones.
 
 ## Change Log
+# v1.13.0
+### New Features
+* **registry-scanner** [07d90d16](https://github.com/sysdiglabs/charts/commit/07d90d16cb0c532a534694aaeb22e03fb193c894): add config.gitlab.groups for GitLab registry type ([#2844](https://github.com/sysdiglabs/charts/issues/2844))
 # v1.12.2
 ### Chores
 * **shield,registry-scanner,cloud-bench,common,sysdig-deploy,admission-controller,agent,node-analyzer,cluster-scanner,kspm-collector,rapid-response,cluster-shield** [caa53f0b](https://github.com/sysdiglabs/charts/commit/caa53f0b48852e93280bbc105a624e4fba698a95): re-release charts signed with the new GPG key ([#2823](https://github.com/sysdiglabs/charts/issues/2823))

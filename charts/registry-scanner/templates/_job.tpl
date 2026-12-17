@@ -124,6 +124,9 @@
                 name: {{ .Values.existingSecretName }}
                 {{- end }}
                 key: registryUser
+                {{- if eq .Values.config.registryType "gitlab" }}
+                optional: true
+                {{- end }}
           {{- if ne .Values.config.registryType "ocp" }}
           - name: REGISTRYSCANNER_REGISTRY_PASSWORD
             valueFrom:
@@ -135,6 +138,10 @@
                 {{- end }}
                 key: registryPassword
           {{- end }}
+          {{- end }}
+          {{- with .Values.config.gitlab.groups }}
+          - name: REGISTRYSCANNER_REGISTRY_GITLABGROUPS
+            value: {{ join "," . | quote }}
           {{- end }}
           {{ if .Values.config.parallelGoRoutines }}
           - name: GROUP_LIMIT

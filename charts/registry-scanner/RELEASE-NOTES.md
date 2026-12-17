@@ -1,5 +1,5 @@
 # What's Changed
 
-### Chores
-- **shield,registry-scanner,cloud-bench,common,sysdig-deploy,admission-controller,agent,node-analyzer,cluster-scanner,kspm-collector,rapid-response,cluster-shield** [caa53f0b](https://github.com/sysdiglabs/charts/commit/caa53f0b48852e93280bbc105a624e4fba698a95): re-release charts signed with the new GPG key ([#2823](https://github.com/sysdiglabs/charts/issues/2823))
-#### Full diff: https://github.com/sysdiglabs/charts/compare/registry-scanner-1.12.1...registry-scanner-1.12.2
+### New Features
+- **registry-scanner** [07d90d16](https://github.com/sysdiglabs/charts/commit/07d90d16cb0c532a534694aaeb22e03fb193c894): add config.gitlab.groups for GitLab registry type ([#2844](https://github.com/sysdiglabs/charts/issues/2844))
+#### Full diff: https://github.com/sysdiglabs/charts/compare/registry-scanner-1.12.2...registry-scanner-1.13.0
