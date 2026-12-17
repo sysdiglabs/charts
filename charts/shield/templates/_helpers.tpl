@@ -63,7 +63,7 @@ Component labels
   {{- if (hasPrefix "sha256:" .version) -}}
     {{- $version = printf "sha256_%s" (trimPrefix "sha256:" .version) -}}
   {{- end -}}
-  {{ include "shield.component_version_label" .}}: {{ $version | regexFind "^[^@]+" | trunc 63 }}
+  {{ include "shield.component_version_label" .}}: {{ $version | regexFind "^[^@]+" | trunc 63 | quote }}
 {{- end }}
 {{- end }}
 
