@@ -1,5 +1,5 @@
 # What's Changed
 
 ### Chores
-- **sysdig-deploy** [a9953e3c](https://github.com/sysdiglabs/charts/commit/a9953e3cc70291d7146d9d4e573b9c045aec28d9): Automatic version bump due to updated dependencies ([#2854](https://github.com/sysdiglabs/charts/issues/2854))
-#### Full diff: https://github.com/sysdiglabs/charts/compare/sysdig-deploy-1.126.0...sysdig-deploy-1.126.1
+- **sysdig-deploy** [f21d19c5](https://github.com/sysdiglabs/charts/commit/f21d19c52a1b8af2a2dabcf8bd0ee2b96674e9bd): Automatic version bump due to updated dependencies ([#2861](https://github.com/sysdiglabs/charts/issues/2861))
+#### Full diff: https://github.com/sysdiglabs/charts/compare/sysdig-deploy-1.126.1...sysdig-deploy-1.126.2

@@ -10,6 +10,9 @@ Manual edits are supported only below '## Change Log' and should be used
 exclusively to fix incorrect entries and not to add new ones.
 
 ## Change Log
+# v1.126.2
+### Chores
+* **sysdig-deploy** [f21d19c5](https://github.com/sysdiglabs/charts/commit/f21d19c52a1b8af2a2dabcf8bd0ee2b96674e9bd): Automatic version bump due to updated dependencies ([#2861](https://github.com/sysdiglabs/charts/issues/2861))
 # v1.126.1
 ### Chores
 * **sysdig-deploy** [a9953e3c](https://github.com/sysdiglabs/charts/commit/a9953e3cc70291d7146d9d4e573b9c045aec28d9): Automatic version bump due to updated dependencies ([#2854](https://github.com/sysdiglabs/charts/issues/2854))
