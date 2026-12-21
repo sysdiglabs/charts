@@ -40448,6 +40448,27 @@ entries:
   shield:
   - apiVersion: v2
     appVersion: 1.0.0
+    created: "2026-12-21T17:14:14.800500125Z"
+    description: A chart with various Sysdig components for Kubernetes
+    digest: 661aa5835a302b8cf083a0cbe66c7d8d8dbb8b1737e63a8b0f936470173d79cf
+    maintainers:
+    - email: alberto.barba@sysdig.com
+      name: AlbertoBarba
+    - email: adam.roberts@sysdig.com
+      name: aroberts87
+    - email: francesco.furlan@sysdig.com
+      name: francesco-furlan
+    - email: gerlando.falauto@sysdig.com
+      name: iurly
+    - email: marcovito.moscaritolo@sysdig.com
+      name: mavimo
+    name: shield
+    type: application
+    urls:
+    - https://github.com/sysdiglabs/charts/releases/download/shield-1.59.4/shield-1.59.4.tgz
+    version: 1.59.4
+  - apiVersion: v2
+    appVersion: 1.0.0
     created: "2026-12-18T10:45:09.101698524Z"
     description: A chart with various Sysdig components for Kubernetes
     digest: 04be3a3e34d74354dc51920326acd837a2f056f00895ecaa534a020830ecf6f0
@@ -93801,4 +93822,4 @@ entries:
     urls:
     - https://github.com/sysdiglabs/charts/releases/download/sysdig-stackdriver-bridge-1.0.0/sysdig-stackdriver-bridge-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-18T10:45:09.104672159Z"
+generated: "2026-12-21T17:14:14.805130881Z"
