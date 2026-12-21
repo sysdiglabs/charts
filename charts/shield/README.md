@@ -54,6 +54,14 @@ $ helm upgrade --install --atomic --create-namespace \
     oci://quay.io/sysdig/charts/shield --version <chart-version>
 ```
 
+The OCI chart is signed with [cosign](https://docs.sigstore.dev/) keyless signing. To verify it:
+
+```console
+$ cosign verify quay.io/sysdig/charts/shield:<chart-version> \
+    --certificate-identity https://github.com/sysdiglabs/charts/.github/workflows/release.yaml@refs/heads/main \
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
 The command deploys the Sysdig Shield on the Kubernetes cluster in the default configuration. The [configuration](#configuration) section lists the parameters that can be configured during installation.
 
 > **Tip**: List all releases using `helm list`
