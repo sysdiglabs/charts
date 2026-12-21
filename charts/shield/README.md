@@ -44,6 +44,16 @@ $ helm upgrade --install --atomic --create-namespace \
     sysdig/shield
 ```
 
+The chart is also published to the OCI registry `oci://quay.io/sysdig/charts/shield` (Helm 3.8+):
+
+```console
+$ helm upgrade --install --atomic --create-namespace \
+    -n sysdig-agent \
+    -f values.yaml \
+    sysdig \
+    oci://quay.io/sysdig/charts/shield --version <chart-version>
+```
+
 The command deploys the Sysdig Shield on the Kubernetes cluster in the default configuration. The [configuration](#configuration) section lists the parameters that can be configured during installation.
 
 > **Tip**: List all releases using `helm list`
