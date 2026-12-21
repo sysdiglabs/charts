@@ -10,6 +10,9 @@ Manual edits are supported only below '## Change Log' and should be used
 exclusively to fix incorrect entries and not to add new ones.
 
 ## Change Log
+# v1.59.5
+### New Features
+* **shield** [443d7f2b](https://github.com/sysdiglabs/charts/commit/443d7f2bfd5afa661a4a2d1517bcb0927db544c3): sign OCI chart with cosign keyless ([#2867](https://github.com/sysdiglabs/charts/issues/2867))
 # v1.59.4
 ### New Features
 * **shield** [54b52b49](https://github.com/sysdiglabs/charts/commit/54b52b49c841304c743a775ec649a1e407ebe083): publish chart to OCI registry quay.io/sysdig/charts ([#2866](https://github.com/sysdiglabs/charts/issues/2866))
