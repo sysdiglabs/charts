@@ -10,6 +10,9 @@ Manual edits are supported only below '## Change Log' and should be used
 exclusively to fix incorrect entries and not to add new ones.
 
 ## Change Log
+# v1.59.4
+### New Features
+* **shield** [54b52b49](https://github.com/sysdiglabs/charts/commit/54b52b49c841304c743a775ec649a1e407ebe083): publish chart to OCI registry quay.io/sysdig/charts ([#2866](https://github.com/sysdiglabs/charts/issues/2866))
 # v1.59.3
 ### New Features
 * **shield** [0b66e6f0](https://github.com/sysdiglabs/charts/commit/0b66e6f08f2d5b56f5db1fec3057ba34127a38c4): release host-shield windows 0.22.1 ([#2864](https://github.com/sysdiglabs/charts/issues/2864))
