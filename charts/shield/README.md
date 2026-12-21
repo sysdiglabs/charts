@@ -58,6 +58,23 @@ The command deploys the Sysdig Shield on the Kubernetes cluster in the default c
 
 > **Tip**: List all releases using `helm list`
 
+### Verifying the Chart
+
+The chart is signed with GPG in both the Helm repository and the OCI registry. The signing key fingerprint is `0880B46241745166E54832DF866041E9472C0D1F`. To verify it:
+
+```console
+$ curl -fsSL https://charts.sysdig.com/public.gpg | gpg --dearmor > sysdig-keyring.gpg
+$ helm pull oci://quay.io/sysdig/charts/shield --version <chart-version> --verify --keyring sysdig-keyring.gpg
+```
+
+The OCI chart is also signed with [cosign](https://docs.sigstore.dev/) keyless signing, starting from version 1.59.5. To verify it:
+
+```console
+$ cosign verify quay.io/sysdig/charts/shield:<chart-version> \
+    --certificate-identity https://github.com/sysdiglabs/charts/.github/workflows/release.yaml@refs/heads/main \
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
 ### Uninstalling the Chart
 
 To uninstall/delete the `sysdig`:
