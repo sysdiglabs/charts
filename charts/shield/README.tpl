@@ -41,6 +41,16 @@ $ helm upgrade --install --atomic --create-namespace \
     {{ .Repository.Name }}/{{ .Chart.Name }}
 ```
 
+The chart is also published to the OCI registry `oci://quay.io/sysdig/charts/{{ .Chart.Name }}` (Helm 3.8+):
+
+```console
+$ helm upgrade --install --atomic --create-namespace \
+    -n {{ .Release.Namespace }} \
+    -f values.yaml \
+    {{ .Release.Name }} \
+    oci://quay.io/sysdig/charts/{{ .Chart.Name }} --version <chart-version>
+```
+
 The command deploys {{ .Project.App }} on the Kubernetes cluster in the default configuration. The [configuration](#configuration) section lists the parameters that can be configured during installation.
 
 > **Tip**: List all releases using `helm list`
